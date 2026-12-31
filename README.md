@@ -11,11 +11,6 @@ It does for Java what the
 [Python profiler](https://github.com/runtimeconditions/python-rc-profiler) do for their languages.
 The same declarations produce the same profile in every language.
 
-Runtime Conditions is currently seeking adoption by an established parent project. The
-repositories in this organization are split for hands-on usability, review, demos, and
-implementation feedback. They are not intended to present Runtime Conditions as a standalone
-foundation or competing project.  
-
 ## Requirements
 
 - A **JDK**, 17 or newer, to run the profiler. A JRE is not enough, because the profiler uses the JDK's parser

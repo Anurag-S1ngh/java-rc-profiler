@@ -171,6 +171,14 @@ class SyntaxFormsTest {
     }
 
     @Test
+    void floatAdditionKeepsFloatPrecision(@TempDir Path temp) throws IOException {
+        Result result = snippet(temp, service("\"/api/\" + (0.1f + 0.2f)"));
+        assertEquals("", result.err());
+        assertEquals(0, result.code());
+        assertTrue(result.out().contains("endpoint: /api/0.3"), result.out());
+    }
+
+    @Test
     void aClassWithTheSameNameAsAGeneratedOneIsNotMistakenForIt(@TempDir Path temp) throws IOException {
         Path project = temp.resolve("p");
         Files.createDirectories(project.resolve("src/main/java/t"));

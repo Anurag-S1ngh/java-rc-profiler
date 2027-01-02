@@ -738,6 +738,9 @@ public final class Extractor {
             if (value instanceof Integer || value instanceof Long) {
                 return Json.NODES.numberNode(((Number) value).longValue());
             }
+            if (value instanceof Float number) {
+                return Json.NODES.numberNode(number);
+            }
             if (value instanceof Number number) {
                 return Json.NODES.numberNode(number.doubleValue());
             }
@@ -749,6 +752,9 @@ public final class Extractor {
             JsonNode operand = literal(unary.getExpression(), source, scope, seen, at);
             if (operand.isIntegralNumber()) {
                 return Json.NODES.numberNode(-operand.longValue());
+            }
+            if (operand.isFloat()) {
+                return Json.NODES.numberNode(-operand.floatValue());
             }
             if (operand.isNumber()) {
                 return Json.NODES.numberNode(-operand.doubleValue());
@@ -763,6 +769,9 @@ public final class Extractor {
             if (left.isNumber() && right.isNumber()) {
                 if (left.isIntegralNumber() && right.isIntegralNumber()) {
                     return Json.NODES.numberNode(left.longValue() + right.longValue());
+                }
+                if ((left.isFloat() || right.isFloat()) && !left.isDouble() && !right.isDouble()) {
+                    return Json.NODES.numberNode(left.floatValue() + right.floatValue());
                 }
                 return Json.NODES.numberNode(left.doubleValue() + right.doubleValue());
             }
